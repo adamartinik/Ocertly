@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+ENV/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+*.env
+google_credentials.json
+*.json.key
+*.pem
+*.key
+
+# Note: API keys are stored encrypted in ~/.ocertly/ (outside this repo)
+# This directory contains:
+#   - config.json (encrypted API keys)
+#   - google_credentials.json (Google Cloud credentials)
+#   - .key (encryption key)
+
+# Streamlit
+.streamlit/
+
+# Project Specific
+temp/
+output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Security Audit
+.gitleaks.toml

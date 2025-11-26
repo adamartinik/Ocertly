@@ -1,0 +1,57 @@
+# PDF OCR Tool - Cursor Rules
+
+You are helping build a Streamlit app that converts scanned PDFs to Markdown using OCR APIs.
+
+## Project Context
+- **Goal:** Transform PDFs/DOCX → Markdown for Google File Search RAG system
+- **Phase:** ETAPA 1 - OCR Tool (local app)
+- **Output:** Markdown ONLY (no JSON - simplified from original plan)
+
+## Key Files to Reference
+Always check these before coding:
+1. `.context/PRD.md` - Requirements
+2. `.context/ARCHITECTURE.md` - Technical design
+3. `.context/CONVENTIONS.md` - Coding style
+
+## Development Approach
+- **Start small:** Get basic working, then enhance
+- **Test often:** Run Streamlit after each change
+- **User feedback:** Always show progress indicators
+- **Error gracefully:** Never crash, always guide user
+
+## Code Style
+```python
+# Good
+def process_file(file_path: str) -> dict:
+    """Process file and return markdown."""
+    try:
+        result = api_call(file_path)
+        return {'markdown': result.to_markdown()}
+    except Exception as e:
+        logger.error(f"Processing failed: {e}")
+        raise ProcessingError(f"Failed to process: {e}")
+
+# Bad
+def process(f):  # No types, no docs, no error handling
+    return api_call(f).to_markdown()
+```
+
+## Streamlit Best Practices
+- Use `st.cache_data` for expensive ops
+- Show spinners during processing
+- Clear error messages with emojis
+- Use session state sparingly
+
+## What NOT to Do
+❌ Don't create JSON output (not needed)
+❌ Don't mix UI and business logic
+❌ Don't hardcode API keys
+❌ Don't ignore errors silently
+
+## Current Priority (MVP)
+1. File upload working
+2. LandingAI processor integrated
+3. Markdown preview
+4. Download button
+
+Focus on getting these 4 working before adding more features.
